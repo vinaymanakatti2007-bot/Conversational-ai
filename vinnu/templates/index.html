@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow AI - Next-Gen Conversational Intelligence</title>
+    <meta name="description" content="Flow AI is an advanced generative AI assistant powered by Google Gemini and Python Flask.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Application Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header & Logo -->
+            <div class="sidebar-header">
+                <div class="brand-container">
+                    <div class="brand-logo-wrapper">
+                        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8" />
+                                    <stop offset="50%" stop-color="#818CF8" />
+                                    <stop offset="100%" stop-color="#C084FC" />
+                                </linearGradient>
+                                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="2" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" stroke="url(#flowGrad)" stroke-width="2" stroke-dasharray="4 2" opacity="0.6"/>
+                            <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="url(#flowGrad)" stroke-width="2.5" stroke-linecap="round" filter="url(#neonGlow)"/>
+                            <circle cx="16" cy="16" r="3.5" fill="url(#flowGrad)"/>
+                        </svg>
+                        <span class="logo-pulse"></span>
+                    </div>
+                    <div class="brand-info">
+                        <h1 class="brand-title">Flow <span class="brand-highlight">AI</span></h1>
+                        <span class="brand-badge">Gemini Powered</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Chat Action Button -->
+            <div class="sidebar-action">
+                <button type="button" class="btn-new-chat" id="btn-new-chat" title="Start a fresh conversation">
+                    <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Chat</span>
+                    <span class="shortcut-tag">Ctrl + K</span>
+                </button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="sidebar-search">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search conversations..." aria-label="Search conversation messages">
+                </div>
+            </div>
+
+            <!-- Recent Topics / Conversations List -->
+            <div class="sidebar-nav">
+                <div class="nav-section-title">
+                    <span>Recent Discussions</span>
+                </div>
+                <ul class="recent-list" id="recent-list">
+                    <li class="recent-item active" data-chat-id="current">
+                        <svg class="recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span class="recent-text">Current Active Session</span>
+                        <span class="active-dot"></span>
+                    </li>
+                    <li class="recent-item" data-topic="Python & Flask Architecture">
+                        <svg class="recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span class="recent-text">Flask RESTful APIs</span>
+                    </li>
+                    <li class="recent-item" data-topic="Frontend UI & Vanilla JS">
+                        <svg class="recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                        <span class="recent-text">Neon Cyberpunk Styling</span>
+                    </li>
+                    <li class="recent-item" data-topic="Gemini Generative AI Prompts">
+                        <svg class="recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v8M8 12h8"></path>
+                        </svg>
+                        <span class="recent-text">Gemini NLP Models</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- User Profile Section (Alex M.) -->
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Alex M." class="user-avatar-img">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="user-details">
+                        <h2 class="user-name">Alex M.</h2>
+                        <span class="user-role">Full-Stack Developer</span>
+                    </div>
+                    <div class="user-settings-btn" title="User status: Online">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-main">
+            <!-- Chat Top Header -->
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <div class="ai-status-wrapper">
+                        <div class="ai-avatar-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 3"/>
+                            </svg>
+                        </div>
+                        <div class="ai-header-info">
+                            <div class="ai-title-row">
+                                <span class="ai-header-name">Flow AI</span>
+                                <span class="system-status-pill">
+                                    <span class="status-dot-pulse"></span>
+                                    <span>Gemini Flash</span>
+                                </span>
+                            </div>
+                            <span class="ai-subtitle">Intelligent conversational partner & coding companion</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-right">
+                    <button class="header-action-btn" id="btn-clear-chat" title="Clear current messages">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span>Clear Chat</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Scrollable Messages Container -->
+            <div class="chat-messages-container" id="chat-messages">
+                <!-- Welcome Assistant Message -->
+                <div class="message-row message-ai" id="welcome-message">
+                    <div class="avatar-col">
+                        <div class="avatar ai-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="message-bubble-col">
+                        <div class="message-meta">
+                            <span class="sender-name">Flow AI</span>
+                            <span class="message-time">Just now</span>
+                        </div>
+                        <div class="message-bubble">
+                            <p>Hello! Welcome to <strong>Flow AI</strong>. I am your intelligent companion powered by Google Gemini and Python Flask.</p>
+                            <p>How can I assist you today? You can ask me questions about programming, web development, architecture, or any topic you'd like to explore.</p>
+                            <div class="suggestion-chips">
+                                <button class="suggestion-chip" data-prompt="What is Flask and how does it connect with frontend JavaScript?">💡 What is Flask?</button>
+                                <button class="suggestion-chip" data-prompt="Explain how Google Gemini multi-turn chat works in Python.">⚡ How Gemini Chat works</button>
+                                <button class="suggestion-chip" data-prompt="Show me an example of modern CSS neon glassmorphism.">🎨 Neon CSS Design</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator Area -->
+            <div class="typing-indicator-wrapper" id="typing-indicator" style="display: none;">
+                <div class="avatar-col">
+                    <div class="avatar ai-avatar pulse-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                </div>
+                <div class="typing-bubble">
+                    <span class="typing-text">Flow AI is typing</span>
+                    <span class="typing-dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Chat Bottom Input Bar -->
+            <div class="chat-input-section">
+                <form class="chat-input-form" id="chat-form" onsubmit="return false;">
+                    <div class="input-actions-left">
+                        <button type="button" class="tool-btn" id="btn-attachment" title="Attach file or code snippet" aria-label="Attach file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="tool-btn" id="btn-mic" title="Voice dictation" aria-label="Microphone">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="input-field-wrapper">
+                        <textarea 
+                            id="user-input" 
+                            rows="1" 
+                            placeholder="Message Flow AI... (Press Enter to send, Shift+Enter for new line)"
+                            aria-label="Chat message input"
+                            autocomplete="off"
+                        ></textarea>
+                    </div>
+
+                    <div class="input-actions-right">
+                        <button type="submit" class="btn-send" id="btn-send" title="Send message (Enter)" aria-label="Send message">
+                            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <div class="input-footer-note">
+                    <span>Flow AI leverages Gemini Flash for fast reasoning. Always verify sensitive technical details.</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
